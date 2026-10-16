@@ -157,9 +157,11 @@ jobs:
       - name: Prepare YouTube iPA
         id: prepare_youtube
         run: |
-          wget "$YOUTUBE_URL" --quiet -O main/YouTube.ipa
+          wget "$YOUTUBE_URL" --quiet -O main/temp.zip
           cd main
-          mv YouTube.ipa YouTube.zip
+          unzip -q temp.zip && rm temp.zip
+          IPA_PATH=$(find . -type f -name "*.ipa" | head -n 1)
+          mv "$IPA_PATH" YouTube.zip
           unzip -q YouTube.zip
           youtube_version=$(defaults read "$(pwd)/Payload/YouTube.app/Info" CFBundleVersion)
           echo "YT_VERSION=$youtube_version" >> $GITHUB_ENV
